@@ -1,6 +1,6 @@
 # Skills for venture investing workflows
 
-A set of reusable skills for research, deal evaluation, meetings, monitoring and writing. Each folder holds a `SKILL.md` with the instructions, plus optional `references/` and `scripts/`. They are written to be tool-agnostic. Adapt the inputs, sources and output formats to your own setup.
+A set of reusable skills for research, deal evaluation, meetings, monitoring, writing, and agent operations. Each folder holds a `SKILL.md` with the instructions, plus optional `references/` and `scripts/`. They are written to be tool-agnostic. Adapt the inputs, sources and output formats to your own setup.
 
 All examples use fictional companies. Figures in the templates are placeholders, not data.
 
@@ -24,6 +24,8 @@ All examples use fictional companies. Figures in the templates are placeholders,
 
 - [`investor-meeting-notes`](./investor-meeting-notes): Converts a meeting transcript, raw notes, or just a company name into an analytical meeting note, covering four meeting types, a first startup meeting, a startup follow-up, an investor or LP meeting, and a conference session.
 - [`premeeting-notes`](./premeeting-notes): Prepares an investor-grade company brief before a meeting, with no meeting record required: verifies public primary sources, picks one canonical value per metric, and delivers English and Korean DOCX notes with matching PDFs plus inline Key Questions.
+- [`meeting-prep-brief`](./meeting-prep-brief): Prepares a pre-meeting note that leads with a plain 30-second explanation of what the other side does, then the decision at stake and ready-to-ask questions.
+- [`spoken-panel-prep`](./spoken-panel-prep): Prepares panel, interview, or recruiter-screen answers that answer directly with one deep example, plus matching keywords and a cheat sheet.
 - [`conference-report`](./conference-report): For a conference you just attended, assembles a DOCX report covering sector theme diagnosis, session deep dives with analysis, briefs for sessions missed, meeting cards for startups and investors met, and a conclusion with investment implications.
 - [`web-transcript-extractor-otter`](./web-transcript-extractor-otter): Pulls the full raw transcript of an otter.ai recording using browser automation and saves it as a .txt file in a local scratch folder.
 - [`web-transcript-extractor-soniox`](./web-transcript-extractor-soniox): Pulls the full raw transcript of a Soniox recording, from either the Smart Scribe (standard) or Translator (bilingual, live-translated) list, via the Soniox web or desktop app, and saves it as a .txt file in the local Downloads folder.
@@ -41,6 +43,8 @@ All examples use fictional companies. Figures in the templates are placeholders,
 - [`newsletter-draft-writer`](./newsletter-draft-writer): Moves a finished markdown post into a newsletter platform's web editor and saves it as a draft, never published.
 - [`professional-email-drafting`](./professional-email-drafting): Drafts strategic emails and short messages for a senior investor, such as founder outreach, investor updates, replies, and introductions.
 - [`email-attachment-send-checklist`](./email-attachment-send-checklist): Runs a pre-send checklist for an email with attachments, confirming recipient, subject, body and files before it goes out.
+- [`humanizer`](./humanizer): Rewrites AI-sounding English prose so it reads like the writer, without changing what it says. Adapted from blader/humanizer by Siqi Chen (MIT; see the LICENSE file in that folder).
+- [`hand-drawn-blog-visuals`](./hand-drawn-blog-visuals): Makes the short video illustration and diagram set for a selected blog or newsletter draft, as a sketch that builds up from a real image or as clay stop motion.
 - [`sourcing-summary-email`](./sourcing-summary-email): Compiles meeting notes on recently sourced startups into a five-bullet-per-company summary email draft for a team.
 
 ## Quality and tooling
@@ -48,4 +52,27 @@ All examples use fictional companies. Figures in the templates are placeholders,
 - [`document-fact-gate`](./document-fact-gate): Puts a document (docx, md, or txt) through a four-stage fact-check pipeline, covering mechanical lint, fresh-context claim verification, fail-closed merge, and a writing-standard gate.
 - [`deliverable-trust-scoring`](./deliverable-trust-scoring): Layers tiered verification gates, a document-level confidence score, a persistent verification audit log, and a periodic consistency sweep on top of a fact-check pipeline.
 - [`skill-token-audit`](./skill-token-audit): Flags token cost and quality problems in a library of skill files (SKILL.md), such as unclear triggers, dead references, duplicated guidance, and over-built agent chains.
+- [`product-composition-risk-check`](./product-composition-risk-check): Flags hidden risks in what a product or price actually includes before a purchase decision is made.
 - [`skill-packager`](./skill-packager): Checks a skill folder and packages it as a versioned zip, with a single top-level folder, an updated changelog, and its references.
+
+## Agent operations
+
+- [`endpoint-evidence-reporting`](./endpoint-evidence-reporting): Carries an instructed task past its intermediate packet, draft, or selection to the endpoint the instruction implies, and reports the result itself with evidence and the exact user action or approval still owed.
+- [`scheduled-handoff-delivery`](./scheduled-handoff-delivery): Checks a scheduled or background worker handoff against what the job promised, traces each item to its original source, and fills or verifies any gap before delivering.
+- [`purpose-gated-agent-teams`](./purpose-gated-agent-teams): Runs a multi-agent team or pilot mission so the team advances on its own in parallel, grades work material by integrity level without a team pass/fail verdict, and stops the user only at researched decision points.
+- [`prompt-merge-preservation`](./prompt-merge-preservation): Merges, replaces, or deduplicates scheduled task prompts and instruction blocks while preserving every approved block verbatim.
+- [`referent-pinning`](./referent-pinning): Pins the exact account, sender and recipient, source folder, person, app surface, agent, step owner, or order scope before a send, batch change, sign-in, or relayed order.
+- [`email-watch-watermarks`](./email-watch-watermarks): Keeps a scheduled inbox watch honest about what it checked, so a disconnected mailbox never silently swallows new mail.
+
+## Media and presentation
+
+- [`dense-visual-decks`](./dense-visual-decks): Builds dense, visual slide decks where tables and graphs carry the argument.
+- [`avatar-reference-fidelity`](./avatar-reference-fidelity): Captures a reference image set to a stated pass bar and generates avatar images or video from it while holding the original face, features, proportions, and contour.
+- [`event-ticket-phone-cards`](./event-ticket-phone-cards): Presents event ticket options as phone-friendly cards for quick comparison.
+
+## Team design and anonymization
+
+- [`job-team-design.md`](./job-team-design.md): Design for a multi-agent job-hunt team, with experience translation first and rebuttal reserved for hard gaps.
+- [`work-team-design.md`](./work-team-design.md): Design for a multi-agent work team, with comprehensive collection, claim ledgers, and integrity levels instead of pass/fail verdicts.
+- [`work-team/`](./work-team): Work-team modules for meeting notes, due diligence, and portfolio tracking.
+- [`ANONYMIZATION_CHECKLIST.md`](./ANONYMIZATION_CHECKLIST.md): The checklist every file in this repository passes before committing, covering identifier removal, indirect identification, and pre- and post-commit scans. The actual denylist stays outside the repository.
