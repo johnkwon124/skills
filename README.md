@@ -53,6 +53,7 @@ All examples use fictional companies. Figures in the templates are placeholders,
 - [`deliverable-trust-scoring`](./deliverable-trust-scoring): Layers tiered verification gates, a document-level confidence score, a persistent verification audit log, and a periodic consistency sweep on top of a fact-check pipeline.
 - [`skill-token-audit`](./skill-token-audit): Flags token cost and quality problems in a library of skill files (SKILL.md), such as unclear triggers, dead references, duplicated guidance, and over-built agent chains.
 - [`product-composition-risk-check`](./product-composition-risk-check): Flags hidden risks in what a product or price actually includes before a purchase decision is made.
+- [`skill-handyman`](./skill-handyman): Diagnoses, batch-fixes, repackages, and redeploys skills across a skill ecosystem end-to-end whenever a bug, cross-skill conflict, duplication, or global-policy violation is found.
 - [`skill-packager`](./skill-packager): Checks a skill folder and packages it as a versioned zip, with a single top-level folder, an updated changelog, and its references.
 
 ## Agent operations
