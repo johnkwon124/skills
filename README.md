@@ -22,6 +22,8 @@ All examples use fictional companies. Figures in the templates are placeholders,
 - [`weekly-deal-context`](./weekly-deal-context): Produces keyword-driven blocks of at most 40 words per deal or item as quick-reference briefs alongside the weekly narrative.
 - [`startup-scouting`](./startup-scouting): Daily non-funding startup scouting via product launches, partnerships, conference appearances, executive hires, and press releases, with dedup and funding buckets.
 - [`geothermal-domain-pack`](./geothermal-domain-pack): Geothermal core-terms knowledge pack with investment-judgement implications per term.
+- [`companies-to-source`](./companies-to-source): Merged daily sourcing pipeline that collects new startup candidates from funding and signal sources, deduplicates against prior outreach, and ranks them for review.
+- [`alumni-network-scout`](./alumni-network-scout): Maps alumni and warm-intro paths into target companies through school and employer networks, with verification before any outreach.
 - [`pitch-day-sourcing`](./pitch-day-sourcing): Extracts the startup list from a shared pitch-day or demo-day deck link, enriches each company with web research, filters by target region, and ranks them into priority tiers against your investment focus before writing a formatted Excel sourcing list.
 
 ## Meetings
@@ -50,6 +52,8 @@ All examples use fictional companies. Figures in the templates are placeholders,
 - [`email-attachment-send-checklist`](./email-attachment-send-checklist): Runs a pre-send checklist for an email with attachments, confirming recipient, subject, body and files before it goes out.
 - [`humanizer`](./humanizer): Rewrites AI-sounding English prose so it reads like the writer, without changing what it says. Adapted from blader/humanizer by Siqi Chen (MIT; see the LICENSE file in that folder).
 - [`hand-drawn-blog-visuals`](./hand-drawn-blog-visuals): Makes the short video illustration and diagram set for a selected blog or newsletter draft, as a sketch that builds up from a real image or as clay stop motion.
+- [`own-voice-blog-drafting`](./own-voice-blog-drafting): Drafts or rewrites blog posts in the writer's own unaided voice, learned from posts written without AI help.
+- [`humanizer-korean`](./humanizer-korean): Rewrites AI-sounding Korean prose so it reads naturally, pattern by pattern. Adapted from blader/humanizer (MIT).
 - [`sourcing-summary-email`](./sourcing-summary-email): Compiles meeting notes on recently sourced startups into a five-bullet-per-company summary email draft for a team.
 
 ## Quality and tooling
@@ -74,11 +78,18 @@ All examples use fictional companies. Figures in the templates are placeholders,
 - [`referent-pinning`](./referent-pinning): Pins the exact account, sender and recipient, source folder, person, app surface, agent, step owner, or order scope before a send, batch change, sign-in, or relayed order.
 - [`email-watch-watermarks`](./email-watch-watermarks): Keeps a scheduled inbox watch honest about what it checked, so a disconnected mailbox never silently swallows new mail.
 
+- [`job-search-action-board`](./job-search-action-board): Unattended evening job-search pipeline: collects positions, maps alumni referral paths for eligible ones, and maintains an action board with a fail-loud guarantee.
+
 ## Media and presentation
 
 - [`dense-visual-decks`](./dense-visual-decks): Builds dense, visual slide decks where tables and graphs carry the argument.
 - [`avatar-reference-fidelity`](./avatar-reference-fidelity): Captures a reference image set to a stated pass bar and generates avatar images or video from it while holding the original face, features, proportions, and contour.
 - [`event-ticket-phone-cards`](./event-ticket-phone-cards): Presents event ticket options as phone-friendly cards for quick comparison.
+
+## Personal investing
+
+- [`13f-guru-tracker`](./13f-guru-tracker): Quarterly 13F tracking of a verified roster of notable investors with quarter-over-quarter holdings comparison, plus a weekly congressional-trading check against official filings.
+- [`equity-advisor`](./equity-advisor): Manages a US listed-equity portfolio and surfaces new candidates, with guru-lens labeling and a mandatory fact-gate pass before delivery.
 
 ## Team design and anonymization
 
