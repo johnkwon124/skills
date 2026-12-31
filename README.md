@@ -20,6 +20,8 @@ All examples use fictional companies. Figures in the templates are placeholders,
 - [`startup-screening-scorecard`](./startup-screening-scorecard): Rates one startup or a batch of startups on a 100-point rubric (investor quality, founding team, notable backers, strategic fit, traction), assigns an A-to-D grade, and recommends a next action.
 - [`narrative-weekly`](./narrative-weekly): Converts raw weekly notes into a polished narrative CEO briefing, 60-70 words per item with implication framing.
 - [`weekly-deal-context`](./weekly-deal-context): Produces keyword-driven blocks of at most 40 words per deal or item as quick-reference briefs alongside the weekly narrative.
+- [`startup-scouting`](./startup-scouting): Daily non-funding startup scouting via product launches, partnerships, conference appearances, executive hires, and press releases, with dedup and funding buckets.
+- [`geothermal-domain-pack`](./geothermal-domain-pack): Geothermal core-terms knowledge pack with investment-judgement implications per term.
 - [`pitch-day-sourcing`](./pitch-day-sourcing): Extracts the startup list from a shared pitch-day or demo-day deck link, enriches each company with web research, filters by target region, and ranks them into priority tiers against your investment focus before writing a formatted Excel sourcing list.
 
 ## Meetings
@@ -56,6 +58,7 @@ All examples use fictional companies. Figures in the templates are placeholders,
 - [`skill-token-audit`](./skill-token-audit): Flags token cost and quality problems in a library of skill files (SKILL.md), such as unclear triggers, dead references, duplicated guidance, and over-built agent chains.
 - [`product-composition-risk-check`](./product-composition-risk-check): Flags hidden risks in what a product or price actually includes before a purchase decision is made.
 - [`skill-handyman`](./skill-handyman): Diagnoses, batch-fixes, repackages, and redeploys skills across a skill ecosystem end-to-end whenever a bug, cross-skill conflict, duplication, or global-policy violation is found.
+- [`inbox-triage`](./inbox-triage): Scans a professional-network inbox, classifies new inbound by type, and proposes replies with approval-gated sending.
 - [`skill-packager`](./skill-packager): Checks a skill folder and packages it as a versioned zip, with a single top-level folder, an updated changelog, and its references.
 
 ## Agent operations
