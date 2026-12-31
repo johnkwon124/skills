@@ -1,122 +1,158 @@
 ---
 name: weak-signal-scanner
-description: Watches non-mainstream sources, such as preprints, open-source trending lists, technical forums, niche newsletters, new-fund first bets, accelerator batches, and technical conference papers, for early signals that mainstream news does not cover, and returns a scored digest. Use it when asked for weak signals, an off-mainstream scan, or emerging technology and venture signals.
+description: >
+  Weak Signal Scanner. Scans non-mainstream sources (preprints, open-source trending lists, technical forums, niche newsletters, new-fund first bets, accelerator batches, technical conference papers) for early signals that mainstream channels do not cover, and delivers a scored digest by email.
+
+  Trigger when the user asks to run the signal scanner, scan non-mainstream sources, or pull today's weak signals, or makes any request to scan non-mainstream sources for emerging tech or VC signals.
+
+  Do not trigger for mainstream news curation, portfolio tracking, deep theme analysis, or single-company research.
 ---
 
 # Weak Signal Scanner
 
 ## Purpose
 
-Find out what you do not already know. The measure of success is breadth of coverage and share of non-mainstream sources. A signal that a mainstream news or portfolio-monitoring workflow already covers counts as noise.
+**Primary goal**: find out what you do not know.
+**KPI**: coverage breadth plus the share of non-mainstream sources. Signals that overlap with mainstream skills are treated as noise.
+**Output**: email body to the principal's inbox, sent through the scheduled-mail sender (direct mail API, no browser).
+**Cadence**: every other day.
 
-Output: a digest in the reply (or saved to a file if the user asks). Run it on whatever cadence suits the user, for example weekly.
+## Source list
 
-## Sources
+Use only the sources below. Exclude the mainstream sources the news-curation skill covers, such as general business press and large VC blogs.
 
-Use these only. Skip mainstream financial and technology press and the main pages of venture firm blogs.
-
-| Source | Type | How to access | Minimum searches |
+| Source | Type | Access method | Minimum searches |
 |--------|------|---------------|------------------|
-| arXiv (AI, distributed computing, hardware architecture, systems and control categories) | Papers | Papers from the last 7 days with a burst of citations or bookmarks | 2 |
-| GitHub Trending | Open source | Weekly trending repos filtered to your focus topics | 2 |
-| Hacker News | Community | Threads with 500+ points where founders or researchers comment | 2 |
-| New-fund first bets | Investment pattern | New portfolio companies of funds launched in the last one to two years | 2 |
-| Niche newsletters | Sector-specific | Newsletters in your focus fields | 2 |
+| arXiv (cs.AI, cs.DC, cs.AR, eess.SY) | Papers | Web search for papers with surging citations or bookmarks in the last 7 days | 2 |
+| GitHub Trending | Open source | Weekly trending repos, filtered to infra, ML, and energy | 2 |
+| Hacker News | Community | Posts with 500+ upvotes where founders or researchers appear in comments | 2 |
+| New-fund first bets | Investment pattern | New portfolio companies of funds launched in the last 1-2 years | 2 |
+| Niche newsletters | Sector-specific | Sector newsletters covering AI systems, energy, and semiconductors | 2 |
 | Accelerator batches | Startups | Latest cohort announcements and patterns | 1 |
-| Technical conference papers | Academic | Recently accepted or spotlighted papers at major ML, systems, networking, circuits, and open-hardware conferences | 1 |
+| Technical conference papers | Academic | Recent accepted or spotlight papers at major systems, ML, and hardware venues | 1 |
 
-Run at least 12 web searches in total. You may shift counts between sources as long as each minimum holds.
+**Run at least 12 web searches in total.** Per-source counts above are minimums; adjust upward freely.
 
-## Workflow
+## Execution workflow
 
-### Phase 1: Baseline for repeat detection
+### Phase 1: Fetch prior digests (baseline for repeat-signal tagging)
 
-If the user provides the previous one or two digests, extract their keywords, company names, and technology names. This list is the baseline for Phase 4. If no earlier digests are available, skip repeat tagging.
+Fetch the previous two signal-scanner emails from the principal's mailbox.
 
-### Phase 2: Scan
+```
+query: "subject:[Signal Scanner]"
+maxResults: 2
+```
+
+Extract the keywords, company names, and technology names from each email. This list is the Phase 4 repeat baseline. If the mailbox lookup fails, skip repeat tagging and continue with the rest.
+
+### Phase 2: Source scan (web search)
 
 Search each source. Example queries:
 
-- `arXiv trending papers this week citations distributed computing`
-- `arXiv new papers power inference hardware <year>`
+- `arXiv cs.AI cs.DC trending papers this week citations`
+- `arXiv cs.AR eess.SY new papers power inference hardware`
 - `GitHub trending repositories machine learning infrastructure this week`
-- `GitHub trending <your topic> repositories week`
-- `Hacker News top posts <your topic> 500 points`
-- `Hacker News Show HN <your topic> <year>`
-- `<newly launched fund> new portfolio company <year>`
-- `<niche newsletter> highlights this week`
-- `accelerator batch <year> <your sector> startups`
-- `<conference> <year> accepted papers spotlight`
+- `GitHub trending energy AI hardware repositories week`
+- `Hacker News top posts AI energy data center 500 points`
+- `Hacker News Show HN AI infrastructure agentic`
+- `new venture fund first investment AI infrastructure`
+- `sector newsletter highlights this week AI systems energy`
+- `accelerator batch AI infrastructure energy startups`
+- `systems ML hardware conference accepted papers spotlight`
 
-Keep a signal only if it passes these tests:
-- Mainstream outlets have not already covered it.
-- It names a company, paper, or repository that is not widely known.
-- A well-regarded investor placed a first public bet on it.
-- Interest in the topic is rising suddenly in technical communities.
+Select only signals meeting these criteria:
+- Not already covered by mainstream sources; if general business press or large VC blogs covered it, exclude it
+- An unknown company, paper, or repo appears
+- A top-tier VC is betting on the company for the first time
+- A topic suddenly rising in technical-community attention
 
-### Phase 3: Curate and score
+### Phase 3: Curation and scoring
 
-Group the signals into 5 to 10 items across these categories:
-Use categories that match your own focus areas. Example set:
-- Software and AI
-- Hardware and semiconductors
-- Energy and infrastructure
-- Venture signal (new-fund bets, partner reactions)
-- Research front (papers, repositories)
+Group by category, targeting 5-10 signals in total:
 
-Score each signal:
+- **AI Infra / Agentic AI**
+- **Data Center / Power**
+- **Energy / Climate**
+- **Semiconductors / Hardware**
+- **VC Signal** (new-fund bets, partner reactions)
+- **Research Front** (papers, open source)
 
-| Intensity | Criteria |
-|-----------|----------|
-| HIGH | Appears in several non-mainstream sources at once, or a top-tier investor's first public bet |
-| MED | One source, but the technical impact is clear |
+Mark each signal's intensity:
+
+| Intensity | Criterion |
+|-----------|-----------|
+| HIGH | Appears in multiple non-mainstream sources at once, or a top-tier VC bet is first disclosed |
+| MED | Single source, but clear technical impact |
 | LOW | Reference only, still early |
 
-### Phase 4: Repeat tagging
+### Phase 4: Repeat-signal tagging
 
-Compare each item to the baseline keywords from Phase 1. Tag anything that also appeared before as REPEAT. Repeats are candidates for a deeper thematic write-up.
+Compare against the keyword list from Phase 1. Tag any keyword or topic appearing again in this digest as a repeat. Tagged items become theme memo topic candidates.
 
-### Phase 5: Digest
+### Phase 5: Email draft and send
 
-Format:
+#### Step 5a: Compose the email
 
 ```
-WEAK SIGNAL DIGEST | <date>
+Subject: [Signal Scanner] YYYY.MM.DD, today's weak signals
 
-[Software / AI]
-- HIGH: <one-line description> [#SoftwareAI] | <source or link>
-- MED: <one-line description> [#DevTools] | <source or link>
+WEAK SIGNAL SCANNER | {date}
 
-[Energy / Infrastructure]
-- MED: <one-line description> [#EnergyInfra] | <source or link>
+[AI Infra / Agentic AI]
+- HIGH {one-line signal} [#AIInfra], {source/link}
+- MED {one-line signal} [#AgenticAI], {source/link}
+
+[Data Center / Power]
+- MED {one-line signal} [#DCPower], {source/link}
 
 [Research Front]
-- LOW: <one-line description> [#Research] | <source or link>
+- LOW {one-line signal} [#Research], {source/link}
 
-REPEATS (candidates for a deeper theme write-up):
-- <keyword or topic that appeared again>
+Repeat signals (theme memo candidates):
+- {repeated keyword/topic}
 ```
 
-Deliver it in the reply. If the user wants it sent somewhere, use their own email or messaging tool after they approve.
+Do not create the draft directly. The scheduled-mail sender owns draft creation and sending, directly through the mail API with no browser. Prepare the email above as subject plus HTML body.
 
-## Boundaries
+#### Step 5b: Delegate sending to the scheduled-mail sender (mandatory, never skip)
 
-This scanner covers unknown companies, papers, and technologies. It does not replace mainstream news curation, monitoring of companies you already know, deep theme analysis, or single-company research. Repeated signals from this scanner can feed a theme analysis.
+Call the scheduled-mail sender with:
+```
+subject  = "[Signal Scanner] YYYY.MM.DD, today's weak signals"
+htmlBody = <body composed in Step 5a format, as HTML>
+```
 
-## Checklist
+The sender returns a status: `sent`, `skipped (already-sent)`, `failed`, or `unverified`, under its own criteria.
+- `sent`: report that the email was sent.
+- `failed` or `unverified`: report the returned reason as-is. This skill does not open a browser or retry on its own; retries belong to the sender.
 
-1. If prior digests are provided, extract their keywords.
-2. Run at least 12 searches across the sources.
-3. Select 5 to 10 signals and score each.
-4. Tag repeats against the baseline.
-5. Write the digest in the format above.
+## Boundary with adjacent skills
+
+| Skill | Sources | Target |
+|-------|---------|--------|
+| **weak-signal-scanner** | Preprints, open source, forums, niche newsletters | Unknown companies, papers, technologies |
+| Weekly news curation | General business press, VC blogs | Mainstream VC news |
+| Portfolio monitor | Alerts, portfolio tracking | Known portfolio and pipeline |
+| Theme memo | Accumulated scanner results | Repeat-signal deep dives |
+
+## Execution checklist
+
+1. Phase 1: fetch the previous two scanner emails, extract the keyword list
+2. Phase 2: run at least 12 web searches across sources
+3. Phase 3: select 5-10 signals, mark intensity (HIGH/MED/LOW)
+4. Phase 4: compare against Phase 1 keywords, tag repeats
+5. Phase 5a: compose subject plus HTML body, without creating a draft directly
+6. **Phase 5b: call the scheduled-mail sender and confirm the returned status**
 
 ## Error handling
 
-- Prior digests unavailable: skip repeat tagging and continue.
-- Fewer than 5 signals: add two or three queries and retry. If still short, deliver what you have and say so.
+- Mailbox lookup fails in Phase 1: skip repeat tagging, start from Phase 2
+- **Sender returns `failed` or `unverified`**: report the reason as-is; do not open a browser
+- Fewer than 5 signals collected: add 2-3 searches and retry; if still short, send what was collected
 
 ## Notes
 
-- Spend effort on search and curation, not on collecting raw text.
-- With a short cadence, favor speed and breadth over completeness.
+- Social-media APIs are excluded while access is paid; revisit if that changes.
+- Spend the token budget on search and curation, not raw collection.
+- On an every-other-day cadence, speed and breadth beat completeness.

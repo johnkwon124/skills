@@ -1,110 +1,185 @@
 ---
 name: weekly-vc-news-curation
-description: Scans five tiers of public sources across three configurable focus areas, selects the top items per sector, and produces a table document plus short insight notes for the items you pick. Use it for a weekly news digest or for insight notes on curated articles.
+description: Weekly VC-focused news curation workflow for Agentic AI, Data Center, Energy, AI Infra, and Climate sectors. Use this skill whenever the user asks to run the weekly news update, curate weekly VC-relevant news, or start the news workflow. Also trigger when the user asks to generate insights from previously curated news. The skill scans 5 tiered source layers (Bloomberg, CNBC, TechCrunch, VC fund blogs, Goldman/McKinsey institutional research), curates Top 10 items per focus sector, creates a formatted DOCX table saved as weekly_MMDDYYYY, waits for the user to select items, then generates bilingual insight summaries (English plus a second language) saved as insight_MMDDYYYY.docx. Do NOT proceed past Phase 3 without user input, this is a mandatory gate.
 ---
 
-# Weekly VC News Curation
+# News Update: Weekly VC News Curation Workflow
 
-A two-phase workflow. First you curate a weekly digest. Then, after the user picks items, you write short insight notes. The user's selection is a required gate between the phases.
+This is a VC news curation workflow covering Agentic AI, Data Center, Energy, AI Infra, and Climate. It is a structured two-phase workflow: first you curate and deliver a weekly digest, then (after the user selects specific items) you produce targeted bilingual insights.
 
-## Rules
+## Non-negotiable rules throughout
 
-- **Verifiable only.** Report confirmed, public information. Never invent or estimate funding amounts, valuations, or statistics. If the source does not say it, you do not say it.
-- **Neutral tone.** No positive or negative adjectives or adverbs. Describe what happened and what it implies.
-- **No paid sources.** If a link is paywalled, find another source for the same story.
-- **Working languages.** Write in plain English by default. If the user wants a second language, produce both versions in natural wording, not stiff or machine-sounding.
-- **Gate.** After saving the digest, stop and wait for the user's selection.
+- **Verifiability first**: Only report confirmed, publicly available information. Never fabricate, estimate, or extrapolate funding figures, valuations, or statistics. If the source doesn't state it, neither do you.
+- **Objectivity**: No positively or negatively biased adjectives or adverbs. Analytical and neutral tone throughout.
+- **No paid sources**: If content is behind a paywall, skip it and find an alternative source for the same story.
+- **Bilingual output**: All major outputs (DOCX files, insight summaries) are produced in plain English and a natural second language, not stiff or AI-sounding in either.
+- **Mandatory gate**: After saving the weekly DOCX (Phase 3), stop and wait for the user's response before proceeding to Phase 4.
 
-## Phase 1: Scan sources
+---
 
-Aim to surface the most significant developments of the current week. Read several articles per source, not just headlines. The full source list is in `references/sources.md`, which is an example set to swap for sources in your own sectors. The five tiers are:
+## Phase 1: Source Scanning
 
-1. **General news:** funding, deals, market moves, policy.
-2. **Sector publications:** trade press for each of your focus areas.
-3. **Funding and deal trackers:** confirmed rounds and notable early deals.
-4. **Fund blogs and newsletters:** sector theses, portfolio spotlights, commentary from relevant venture funds.
-5. **Institutional research:** public reports and briefings from consulting firms and bank research groups.
+Scan all five tiers. The goal is to surface the most significant developments from the **current week** across the focus sectors. Be thorough, check multiple articles per source, not just headlines.
 
-Define each focus area to include the enabling technology and suppliers, not just the headline companies. Funding, partnerships, and supply chain shifts in those layers are in scope.
+### Tier 1: General News (Funding, Deals, Market Moves)
 
-## Phase 2: Select
+Mandatory sources for funding rounds, M&A, infrastructure investments, and policy shifts:
+- TechCrunch, Bloomberg Technology, CNBC Technology, Reuters Technology, Axios Pro Rata, PRNewswire
 
-Pick up to 10 items per focus area. Use three areas, for example software and AI, physical infrastructure, and energy (merge two if they overlap heavily).
+### Tier 2: Sector-Specific Publications
 
-Use this slot structure for each area:
+Cast a wide net. Prioritize depth and technical specificity over volume.
+
+**AI / Agentic AI / AI Infra:**
+The Verge, VentureBeat, Wired, MIT Technology Review, IEEE Spectrum, Ars Technica, The Register, Next Platform, Import AI (Jack Clark, newsletter, check latest issue)
+
+**Energy / Climate / Clean Tech:**
+PV Tech, Canary Media, Heatmap News, Energy Monitor, Electrek, Carbon Brief, E&E News (free tier)
+
+**Data Center / Physical Infrastructure / Power & Cooling:**
+Data Center Dynamics, Data Center Knowledge, The Register (Data Center section), Data Center Frontier, Uptime Institute Blog, The Cooling Post, ASHRAE Journal (free content)
+
+The Data Center section covers not only facility construction, M&A, and capacity expansion, but also the enabling technology stack underneath: liquid cooling (direct liquid cooling, immersion cooling, rear-door heat exchangers), air cooling systems (CRAC/CRAH), power distribution (PDU, busway, switchgear, transformers), UPS and backup power, power efficiency hardware (voltage regulators, bus bars), rack and enclosure systems, thermal management components, coolant materials and heat exchangers, and OEM component or subsystem suppliers serving hyperscalers and colocation operators. Funding rounds, technology partnerships, and supply-chain shifts among vendors in these sub-segments are within scope for the Data Center section.
+
+### Tier 3: Funding & Deal Trackers
+
+Focus on confirmed funding announcements, Series A-C rounds, and notable early-stage deals:
+- Crunchbase News, PitchBook Blog (public/free content only), Heatmap News deal tracker
+
+### Tier 4: VC Fund Blogs & Newsletters
+
+Actively check the public blogs, articles pages, and Substack/Medium posts published that week by top funds relevant to the focus sectors:
+- a16z (a16z.com/news, future.com)
+- Sequoia Capital (sequoiacap.com/articles)
+- Khosla Ventures (khoslaventures.com/blog)
+- Lux Capital (luxcapital.com/thoughts)
+- Breakthrough Energy Ventures
+- Eclipse Ventures
+- Prelude Ventures
+
+Look for: sector theses, portfolio company spotlights, market commentary, fund announcements.
+
+### Tier 5: Institutional Research
+
+Search for the most recent publicly available reports or insights from:
+- Goldman Sachs Research (public summaries and "Briefings")
+- McKinsey Global Institute
+- BCG Henderson Institute
+- Deloitte Insights
+
+Focus specifically on AI infrastructure, energy transition, agentic AI, data center capacity, and data center power and cooling technology topics.
+
+---
+
+## Phase 2: Curation & Filtering
+
+From all sourced content, select the **Top 10 items per focus area**:
+
+1. **AI Infra & Agentic AI** (can be merged if there is significant overlap)
+2. **Data Center**, includes facility construction, M&A, and capacity deals, and also power/cooling technology: liquid cooling, air cooling, power distribution hardware, UPS systems, thermal components, coolant materials, and component/subsystem vendors supplying data center operators
+3. **Energy & Climate**
+
+Apply this slot structure to each area:
 
 | Slot | Count | Criteria |
-|---|---|---|
-| Large company (late stage, public, or unicorn) | 4 | News that changes market structure. Skip routine product updates and press releases. |
-| Mid-stage startup (Series A to C) | 4 | Real technical differentiation, a notable contract or partnership, or backing from a leading fund. |
-| Early stage (seed to pre-A) | 2 | A new category signal or a directional indicator for the sector. |
+|------|-------|----------|
+| Big Tech / Large-cap (Series D+, Unicorn, Public) | 4 | Market-structure-changing news only, not routine product updates or press releases |
+| Mid-tier Startups (Series A-C) | 4 | Meaningful technical differentiation, notable partnership/contract, or Tier-1 VC backing |
+| Early-stage / New Funding (Seed-Pre-A) | 2 | New category signal or directional indicator for the sector |
 
-Extra filters:
-- Large-company items must reflect infrastructure spending, M&A, a major partnership structure, or entry into a new category that affects startups.
-- For startups, weight confirmed participation of leading funds, large customer contracts, and approaches that differ from incumbents.
-- Check that every link opens without a login or paywall.
+**Additional selection filters:**
+- Big Tech items must reflect: infrastructure spend, M&A, major partnership structure, or competitive entry into a new category that affects the startup ecosystem
+- Startup items: weight toward confirmed Tier-1 VC participation (a16z, Sequoia, Khosla, Lux, etc.), large customer contracts, or novel technical approaches that distinguish from incumbents
+- All links must be publicly accessible, verify before including
 
-Keep a separate section, **Perspectives**, for notable fund blog posts and institutional research. These are analytical pieces, not news, and they do not count toward the 10.
+**VC & Institutional Perspectives (separate section, not counted in Top 10):**
+Surface notable VC fund blog posts or institutional research from Tier 4-5 that week as a distinct intelligence layer. These are thesis-level or analytical pieces, not news items.
 
-## Phase 3: Weekly document
+---
 
-Create a formatted Word document.
+## Phase 3: DOCX Deliverable: Weekly Table
 
-- **File name:** `weekly_MMDDYYYY.docx`, using today's date.
-- **Title:** Weekly VC News Digest, followed by the full date.
-- **Body:** one section per focus area with this table:
+Use the `docx` skill to create a professionally formatted Word document.
+
+**File name:** `weekly_MMDDYYYY.docx` (use today's date, format: month/day/year, e.g., weekly_02242026.docx)
+**Save to:** workspace folder (the user's selected folder)
+
+**Document structure:**
+
+Title: **Weekly VC News Digest, [Full Date, e.g., February 24, 2026]**
+
+---
+
+For each focus area, include a section header and a table:
 
 | # | Title | Source | Category | Link |
-|---|---|---|---|---|
-| 1 | Article headline | Publication | Large company | https://... |
+|---|-------|--------|----------|------|
+| 1 | Article headline | Bloomberg | Big Tech | https://... |
+| 2 | ... | TechCrunch | Mid-tier Startup | https://... |
 
-Categories are Large company, Mid-stage startup, and Early stage.
+Categories: Big Tech / Mid-tier Startup / Early-stage
 
-- **Perspectives section**, after the three areas:
+After the three main sections, add:
 
-| # | Title | Author or fund | Type | Link |
-|---|---|---|---|---|
-| 1 | Post or report title | Fund name | Fund blog | https://... |
+**VC & Institutional Perspectives**
 
-After saving:
-1. Give the user the file location.
-2. Ask them to name the items they want insights on, by section and number, for example "Software #3, Energy #7".
-3. Stop. Do not start Phase 4 until they answer.
+| # | Title | Author / Fund | Type | Link |
+|---|-------|---------------|------|------|
+| 1 | Blog post or report title | a16z | VC Blog | https://... |
 
-## Phase 4: Insight notes
+---
 
-For each selected item:
+After saving the DOCX file:
 
-1. Reread the source article to confirm the facts.
-2. Write a short summary plus one investor-relevant point.
+1. Present the file link to the user
+2. Say (in both languages): "Please review the weekly digest and let me know which items you'd like insights on. Reference them by section and number, for example, 'AI Infra #3, Energy #7'."
+3. **Stop. Do not proceed to Phase 4 until the user responds with their selection.**
 
-Format:
+---
+
+## Phase 4: Insight Generation (After User Selection)
+
+Once the user specifies which items they want, process each one as follows:
+
+1. Re-read or revisit the source article to ensure accuracy
+2. Write a concise summary + VC-relevant insight
+
+**Format per item:**
 
 ```
-[Article title], [Source]
+[Article Title], [Source]
 
-[2 to 4 sentences of key facts, then 1 to 2 sentences on what it signals for the sector, what competitive dynamic it reflects, or what investors should watch.]
+English:
+[2-4 sentences: key facts from the article, followed by 1-2 sentences of VC-angle insight, what this signals for the sector, what competitive dynamic it reflects, or what investors should watch]
+
+Second language:
+[same structure: 2-4 sentences of key facts, 1-2 sentences of VC-angle insight]
 ```
 
-If a second language was requested, add a matching version under its own label.
+**Word limit:** at most 100 words per language version per item.
 
-Limits and tone:
-- At most 100 words per language per item.
-- Read like a sharp analyst wrote it, not a press release.
-- Say what happened and what it implies, not whether it is good or bad.
-- Point out competitive dynamics, market structure, or technical direction where relevant.
+**Tone guidance:**
+- Plain, natural language, reads like a sharp analyst wrote it, not a press release or an AI
+- No bullish/bearish adjectives, describe what happened and what it implies, not whether it is good or bad
+- Surface competitive dynamics, market structure implications, or technological directional signals where relevant
 
-Save as `insight_MMDDYYYY.docx` with the same date format.
+**File name:** `insight_MMDDYYYY.docx` (same date format as weekly file)
+**Save to:** workspace folder
 
-### Verification pass
+### Fact-gate verification (mandatory, cannot be skipped)
 
-Before you present the insight file, run an independent check. Reopen each cited article and compare every number, name, and date in your notes against the source. Remove or fix anything you cannot confirm. If something remains uncertain, flag it next to the item instead of leaving it in silently.
+Immediately after the insight DOCX is saved, and before presenting it to the user, run the document-fact-gate skill. Pass: the insight file path and the original sources (the article URLs cited in the digest). The gate does not block on a low score for this tier, but the call itself is mandatory; if it returns a warning, surface it alongside the output.
 
-Then give the user the file location.
+Present the file link when done.
 
-## Edge cases
+---
 
-- **Paywall or dead link:** skip it and find another source for the same story. Never include a link you could not open.
-- **Duplicate stories:** count once and cite the highest-tier source.
-- **Slow week:** if fewer than 10 items meet the criteria, list only those. Do not pad with low-signal items.
-- **Fund post timing:** a post from before the current week may be included if it directly relates to a story in the digest. Note its date.
+## Edge case handling
+
+- **Paywall / 404**: If a source link hits a paywall or returns an error, skip it and find an alternative source for the same story. Do not include unverifiable links.
+- **Duplicate stories**: If a story appears across multiple tiers, count it once. Use the highest-tier source as the citation.
+- **Slow news week**: If fewer than 10 strong items exist for a given sector, include only what meets the criteria. Do not pad with low-signal items.
+- **VC fund blog timing**: If a fund posted earlier than the current week but is directly relevant to a story in the digest, it can be included with a note on the date.
+
+---
+
