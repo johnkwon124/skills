@@ -18,6 +18,7 @@ All examples use fictional companies. Figures in the templates are placeholders,
 - [`pre-diligence-report`](./pre-diligence-report): Written just before formal diligence, this report covers a single company in depth, with footnoted sources, a SWOT, funding and deal dynamics, structural debates framed as competing hypotheses, and a diligence checklist.
 - [`deal-one-pager`](./deal-one-pager): Turns web research and an optional meeting transcript into a one-page company introduction for a pipeline or investment-committee meeting, with every fact tied to a source in a claims ledger.
 - [`startup-screening-scorecard`](./startup-screening-scorecard): Rates one startup or a batch of startups on a 100-point rubric (investor quality, founding team, notable backers, strategic fit, traction), assigns an A-to-D grade, and recommends a next action.
+- [`narrative-weekly`](./narrative-weekly): Converts raw weekly notes into a polished narrative CEO briefing, 60-70 words per item with implication framing.
 - [`weekly-deal-context`](./weekly-deal-context): Produces keyword-driven blocks of at most 40 words per deal or item as quick-reference briefs alongside the weekly narrative.
 - [`pitch-day-sourcing`](./pitch-day-sourcing): Extracts the startup list from a shared pitch-day or demo-day deck link, enriches each company with web research, filters by target region, and ranks them into priority tiers against your investment focus before writing a formatted Excel sourcing list.
 
