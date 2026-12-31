@@ -1,162 +1,131 @@
 ---
 name: pitch-day-sourcing
-description: Extracts the startup list from a shared pitch-day or demo-day deck link, enriches each company with web research, filters by target region, and ranks them into priority tiers against your investment focus before writing a formatted Excel sourcing list. Use it whenever a pitch-day document needs to be analyzed, listed, tiered, or turned into an outreach plan.
+description: >
+  Analyses an accelerator pitch-day document link, extracts the startup list, enriches each
+  company with sector, CEO, professional-network profile, website, investors, and funding
+  through web research, filters to North America (USA and Canada), and saves a formatted
+  Excel file with event title and headers. Includes fact-checking and VC-angle key bullets.
+  Use when a shared pitch-deck or pitch-day document URL arrives with an analyse, organise,
+  sourcing, outreach, or spreadsheet request, when asked for a pitch-day list or startup list,
+  or when several such links are given at once for sequential processing.
 ---
 
-# Pitch-Day Sourcing
+# pitch-day-sourcing
 
-Turns a public pitch-day document (accelerator batch list, university demo day, corporate innovation program) into a tiered sourcing spreadsheet.
+Analyses an accelerator pitch-day document and auto-generates a VC sourcing Excel file.
 
-Before starting, ask for two inputs if they were not given:
-- **Focus areas.** The sectors you invest in, used as the thesis test for tiering. Example: industrial software, robotics, battery technology.
-- **Target regions.** The region to keep and any preference order inside it. Example: United States first, then Canada.
+## Phase 1: Open the link and extract data
 
-The steps below assume that example. Substitute your own.
+### 1-1. Open in the browser
+Open the document link with browser automation and confirm the content visually with a screenshot after loading.
 
-## Phase 1: Extract the list
+### 1-2. Capture the full list by scrolling
+Check whether the document is table-shaped or slide-shaped:
 
-Open the link in a browser. Confirm what the document looks like.
+**Table shape** (spreadsheet layout):
+- Check the page count, for example "1/2"
+- Scroll down capturing every row, verifying by screenshot as you go
+- After the last row, repeat identically on the next page if one exists
 
-- **Table layout.** Note the page count. Scroll to the last row of each page and capture every row.
-- **Slide layout.** Step through each slide and capture company name, description, country, and funding.
+**Slide shape** (pitch deck):
+- Page through slides capturing company name, description, country, and funding
+- Usually the right-arrow control or keyboard arrow
 
-Fields to capture: row number, company, brief summary, amount raised, country, university (if shown).
+Fields to extract: number, company, brief summary, raised amount, country, and university when present.
 
-Read the event metadata at the top of the document for the file title: event name, date, audience or cohort, host organization.
+### 1-3. Confirm event metadata
+Always confirm from the document header, for the Excel title:
+- **Event name**: for example "University Pitch Day 2026", "Corporate Innovation Program"
+- **Date**: for example "4/15/2026"
+- **Audience or host cohort**: for example a university alumni group, "Batch 12"
+- **Organising institution**: the accelerator or program name
 
-If the link asks for an email to view, tell the user and skip that link.
+## Phase 2: North America filtering
 
-## Phase 2: Filter by region
+Include: country is USA, US, United States, Canada, or CA.
+Exclude: UK, EU countries, Asia, Middle East, and other non-North-America companies.
 
-Keep companies whose country is in the target regions. Drop the rest. If country is missing, infer it from the summary or mark it "to confirm".
+When country is missing, judge from the brief summary context or mark "needs confirmation". Memo the filtering result: M North America companies out of N total.
 
-Regional priority is a tie-break only. If two companies are otherwise equal, the one in the higher-priority region ranks higher. Never lower a tier because of region alone.
+## Phase 3: Web research (batched)
 
-Record the counts: total companies, kept, and a split by region.
+Research each North America company by web search, three in parallel for efficiency.
 
-## Phase 3: Web research (three axes)
+Search strategy:
+1. **CEO and profile**: company name plus CEO, founder, professional-network, and a core keyword
+2. **Website**: company name plus startup, official website, and a core keyword
+3. **Investors and funding**: company name plus funding, investors, seed round, Crunchbase
 
-Research the kept companies in batches of three in parallel.
+Search quality principles:
+- Prevent same-name confusion by including one or two core technology keywords from the brief summary in every query
+- Prefer Crunchbase, PitchBook, professional-network, and official website results
+- Mark missing information "N/A"; never guess or invent
+- When the document's raised amount differs from search results, the document figure governs
 
-**Axis 1: Technology and differentiation.** Search the company name plus technology or product keywords. What problem does it solve and how? Is the difference from competitors clear?
+## Phase 4: Sector classification and key bullets
 
-**Axis 2: Investor profile.** Search funding, investors, seed round. List investors and judge signal strength: well-known top-tier venture firms or strategic corporate investors versus angels and unknown small funds. If the deck's raised amount differs from search results, use the deck number and note "(per deck)".
+Sector classification pairs (English sector, second-language sector):
+Agentic AI / Enterprise AI; Healthcare AI; Biotech / Drug Discovery; Life Sciences / Regulatory AI; Sales AI / GTM; AI Infra / Dev Tools; Cybersecurity; Data and Analytics; FinTech / RegTech; EdTech / Causal AI; Supply Chain / Logistics; Energy / Climate / Fusion; Defense Tech / Hardware; Space Tech; Blockchain / Web3; GovTech / Civic AI; Mining / Critical Minerals.
 
-**Axis 3: Founding team.** Search the CEO name plus previous company, co-founder, PhD. Look for prior founding or exits, large technology company or top research lab background, and domain expertise.
+Key bullets: 2-3 bullets per company carrying VC-angle analytical insight, not a mere fact list. Use verified information only and mark speculation as an estimate. Restrain biased adjectives and keep an objective stance.
 
-Quality rules:
-- Add one or two technology keywords from the summary to the query to avoid same-name companies.
-- Prefer funding databases, professional profiles, and official sites.
-- If nothing is found, write "N/A". Never guess.
-- After two failed searches, write "N/A" and move on. Place the company in tier 3 (limited information).
+Bullet composition order:
+1. **Core business**: what problem, solved how
+2. **Differentiation or traction**: competitive edge, customer count, ARR, or key partnership
+3. **Team or investment signal**: founder background, notable investors, accelerator selection history
 
-## Phase 4: Sector labels and key bullets
+## Phase 5: Excel file generation
 
-Assign one sector label from a fixed list, for example: Agentic or Enterprise AI, Healthcare AI, Biotech, Regulatory or Life Sciences AI, Sales AI, AI Infrastructure or Developer Tools, Cybersecurity, Data and Analytics, FinTech, Education, Supply Chain, Energy and Climate, Defense or Hardware, Space, Blockchain, Government Technology, Mining or Critical Minerals.
+Filename rule: `[Organiser]_[EventNameShort]_[MMDDYYYY]_NA_Startups.xlsx`, for example `Accelerator_University_Pitch_Day_04152026_NA_Startups.xlsx`.
 
-Write two to four bullets per company:
-1. Core business and differentiation.
-2. Investor signal.
-3. Founding team.
-4. Optional: what is unusual about the approach or business model, with specific evidence. No unsupported enthusiasm.
+Structure:
+- **Row 1, event main title**, merged across all columns: dark navy background (#0D2137), white bold Arial 13pt, content "[Organiser] | [Event name] - North America Startup Sourcing List"
+- **Row 2, subtitle**, merged: dark navy background, white Arial 10pt, content "[Audience institution] | [Date] | M North America (USA/Canada) companies with sector classification, CEO profile, and investor information"
+- **Row 3, column headers**: navy background (#1F3864), white bold Arial 10pt: number, Company, Sector (EN), Sector (second language), Key Bullets, Website, CEO Name, CEO Profile, Raised, Investors, University, Country
+- **Row 4 onward, data rows**: even rows light grey (#EEF2F7), odd rows white
 
-Bullets should carry analysis, not a list of facts. Use only verified information. Mark inference with "likely" or "estimated". Avoid loaded adjectives.
+Column widths: number 4, Company 20, Sector EN 28, Sector second language 22, Key Bullets 55, Website 25, CEO Name 22, CEO Profile 42, Raised 12, Investors 38, University 10, Country 8.
 
-## Phase 5: Tiers
+Formatting: Arial (headers 10pt bold, data 9pt), data row height 65pt, freeze panes below row 3, auto-filter on row 3, thin grey borders (#CCCCCC), centre alignment for number, Raised, University, and Country, left alignment elsewhere. Build with openpyxl: merged title cells with centred white bold text on the navy fill, then subtitle, headers, and data rows, with freeze panes and the auto-filter set before saving.
 
-Give each company a tier and a one or two line rationale. The rationale must state at least one of: focus-area fit, team or investor signal, differentiation.
+## Phase 6: Fact-check checklist
 
-| Tier | Criteria |
-|------|----------|
-| Top | Fits your focus areas, has a proven team or investor signal (top-tier investor, meaningful exit, major lab or company background), and has a clear technical or business difference |
-| 2nd | Fits the focus but signal is weak or the company is very early; or signal is strong but fit is weak |
-| 3rd | Adjacent sector, or too little information to place |
-| Others | Does not fit, or outreach is unlikely to be worth it. State the reason |
+- No invented or guessed figures
+- CEO name is the actual CEO or founder, with no title confusion
+- Website URL is the company's official site, not a same-name company
+- Profile URL belongs to that person
+- Document-versus-search raised-amount differences marked as document-based
+- No North America filter misclassification
+- Empty cells marked "N/A"
 
-## Phase 6: Excel file
+## Phase 7: Save and completion report
 
-File name: `<Host>_<EventShortName>_<MMDDYYYY>_<Region>_Startups.xlsx`
-
-Layout:
-- Row 1: merged title, `<Host> | <Event> - <Region> Startup Sourcing List`. Dark navy fill (#0D2137), white bold Arial 13.
-- Row 2: merged subtitle, `<audience> | <date> | <N> companies in region | Top X / 2nd Y / 3rd Z / Others W`. Same fill, white Arial 10.
-- Row 3: column headers on #1F3864, white bold Arial 10.
-  `# | Company | Tier | Sector | Key Bullets | Tier Rationale | Website | CEO Name | CEO LinkedIn | Raised | Investors | University | Country`
-- Row 4 onward: data. Alternate white and light gray (#EEF2F7). Sort by tier (Top, 2nd, 3rd, Others), then by region priority.
-- Tier cell fill: Top #E2F0D9, 2nd #FFF2CC, 3rd #F2F2F2, Others #FCE4E4.
-- Column widths: #:4, Company:20, Tier:8, Sector:26, Key Bullets:55, Rationale:32, Website:25, CEO:22, LinkedIn:42, Raised:12, Investors:38, University:10, Country:8.
-- Arial, headers 10 pt bold, data 9 pt, data row height 65. Thin gray borders (#CCCCCC). Center: #, Tier, Raised, University, Country. Freeze panes at A4 and put an auto filter on row 3.
-
-```python
-import openpyxl
-from openpyxl.styles import Font, PatternFill, Alignment
-from openpyxl.utils import get_column_letter
-
-wb = openpyxl.Workbook()
-ws = wb.active
-num_cols = 13
-TIER_FILL = {t: PatternFill("solid", start_color=c, end_color=c)
-             for t, c in {"Top": "E2F0D9", "2nd": "FFF2CC",
-                          "3rd": "F2F2F2", "Others": "FCE4E4"}.items()}
-
-ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=num_cols)
-t1 = ws.cell(row=1, column=1, value="<Host> | <Event> - Startup Sourcing List")
-t1.font = Font(name="Arial", bold=True, color="FFFFFF", size=13)
-t1.fill = PatternFill("solid", start_color="0D2137", end_color="0D2137")
-t1.alignment = Alignment(horizontal="center", vertical="center")
-ws.row_dimensions[1].height = 30
-# Row 2 subtitle, row 3 headers, rows 4+ data (apply TIER_FILL[tier] to the tier cell)
-ws.freeze_panes = "A4"
-ws.auto_filter.ref = f"A3:{get_column_letter(num_cols)}3"
-output_path = "sourcing_list.xlsx"  # set to your real file name
-wb.save(output_path)
-```
-
-## Phase 7: Fact check
-
-- No invented or guessed numbers.
-- The CEO named is the actual CEO or founder (watch title confusion).
-- The website is the company's official site, not a same-name company.
-- The LinkedIn URL belongs to that person.
-- Any difference between deck and search amounts is marked "(per deck)".
-- The region filter has no misclassified rows.
-- Missing data is "N/A".
-- Each tier rationale cites specific evidence.
-- Every "Others" row has a stated reason.
-
-## Phase 8: Report
-
-Save the file in the workspace folder the user names. Report:
+Save to the workspace sourcing folder. Report format:
 
 ```
-[Event] sourcing complete
-- Companies: N total | in region: M (split by region, K excluded)
-- Tiers: Top X / 2nd Y / 3rd Z / Others W
-- CEO LinkedIn found: X of M | websites: Y of M | investors: Z of M
+[Event name] sourcing complete
 
-Top tier:
-- [Company]: [one-line rationale]
+- Total companies: N | North America: M (K non-North-America excluded)
+- CEO profiles secured: X of M
+- Websites secured: Y of M
+- Investor information secured: Z of M
 
-[file link]
+Notable companies (against the investment thesis sectors):
+- [Company] - [sector fit plus investor signal plus traction, one line]
+- [Company] - [one-line summary]
+
+[File link]
 ```
-
-Then ask whether to draft outreach for the Top tier. Include 2nd tier only if the user asks.
-
-## Phase 9: Outreach handoff (optional)
-
-This skill does not send messages. If the user approves, hand each Top tier company to your outreach drafting step with: company, target person and profile URL, key bullets, and tier rationale. Every message needs the user's approval before it is sent.
-
-Avoid duplicates. Compare against earlier sourcing files in the same folder. If a company appeared before, check whether outreach already happened. Mark it "contacted in earlier batch" and skip resending. You may still refresh its research.
 
 ## Multiple links
 
-Process each link in turn through Phases 1 to 9 and create one file per event. Reuse earlier research when a company reappears, but recheck its tier rationale. Finish with a summary: links processed, unique companies, and overall tier counts.
+When several document links are given: process each sequentially through Phases 1-7, generate a separate Excel file per event, reuse existing data when a researched company reappears, and close with a combined report of links processed and unique company count.
 
 ## Error handling
 
-| Situation | Action |
-|-----------|--------|
-| Link needs email verification | Tell the user, skip the link |
-| Two failed searches for a company | "N/A", tier 3 |
-| Slow page load | Wait 3 seconds, retry once |
-| Possible same-name confusion | Mark the bullet "(to confirm)" |
+| Situation | Response |
+|-----------|----------|
+| Document requires email authentication | Notify the user and skip that link |
+| Company information search fails twice | Mark "N/A" and move to the next company |
+| Page loading delay | Wait 3 seconds and retry once |
+| Suspected same-name company confusion | Mark the bullet "needs confirmation" |
