@@ -1,83 +1,111 @@
 ---
 name: research-topic-scanner
-description: Reviews recent reading and signal sources on a daily or weekly schedule, scores topic candidates, and returns a ranked shortlist of about ten deep-research topics with rationale and supporting company facts. Use it to decide what to research next. It stops at the shortlist and does not write the research itself.
+description: >
+  Deep-research topic scanner running in planning mode only. Each day it scans signal,
+  news, and sourcing sources, selects 10 topic candidates, and sends a planning email
+  with selection rationale, research direction, sector relevance, and the grounding
+  startup facts for each topic: HQ, recent and cumulative funding, and key investors.
+  It does not perform research or generate documents; report writing belongs to the
+  sector deep-dive skill. Use when asked to run the deep-research scan, pull this week's
+  deep-research topics, or send topic candidates, and on the daily automatic schedule.
+  When a specific sector or technology topic is named with a report request, or a topic
+  number is chosen from the plan email, use the sector deep-dive skill directly instead.
+  A report on a single company or single technology bet belongs to the pitch-research
+  skill.
 ---
 
-# Research Topic Scanner
+# research-topic-scanner: Deep-Research Topic Scanner
 
-Scan recent inputs, pick the ten strongest research topics, present them as a shortlist, and stop. The scanner never performs the research itself. When you pick a topic, hand it to a deep-research or report-writing workflow.
+This skill owns **planning mode only**. It scans topic candidates and sends a daily planning email; actual research and DOCX report writing belong to the sector deep-dive skill, which writes insight into body prose without tables or colour insight boxes and covers companies more broadly.
 
-## Run frequency
+Automatic scheduled runs always follow the planning procedure below.
 
-Daily or weekly, whichever suits your reading volume. Before each run, check whether a shortlist for the current period already exists. If it does, stop and report that a duplicate was avoided.
+## Planning mode (automatic, daily 9 AM Pacific)
 
-## Step 1. Collect candidates
+Scan sources, select 10 topic candidates, send the planning email, and end. **No research, no DOCX generation. End immediately after sending.**
 
-Read three kinds of input from the last 7 days:
+### Step 0: Duplicate-send check
 
-- **A. Signal scans.** Notes or digests that flag weak signals. Extract topics that recur or are strongly flagged.
-- **B. News and sourcing digests.** Weekly news summaries, company-sourcing lists, and startup-scouting notes. Extract topics inside your focus sectors.
-- **C. Direct requests.** A file or note where you list topics you want researched. Treat these as high priority.
+Search the mailbox for today's planning email by subject and recency. If a result contains today's date in the subject, end immediately and report that today's plan already exists and the run ended to prevent duplication. Otherwise proceed to Step 1.
 
-If no source is readable, pick ten candidates from the sector trends you follow and mark all company facts "N/A".
+### Step 1: Topic candidate collection
 
-**Extract company facts while reading.** For every startup cited as evidence for a topic, copy these fields only if they already appear in the source text:
+**Source A: signal-scanner email.** Search the mailbox for emails from the past 7 days with signal-scanner subjects. Extract topics that recur or are strongly signalled.
 
+**Source B: news and sourcing email.** Search the past 7 days for weekly news, news update, companies-to-source, or startup-scouting subjects. Extract topics relevant to the focus sectors: Agentic AI, Data Center, Energy, AI Infra, Climate.
+
+**Source C: directly specified topics.** Search for a dedicated topics email; when it exists, include those topics at high priority.
+
+**Extract grounding startup facts at the same time:** when a startup grounds a topic, pull these items from the source email text itself, where they already appear in table cells or card blocks:
 - HQ location
-- Latest round (type, date, amount, valuation if stated)
-- Total funding
-- Key investors (lead investor first)
+- Recent round: type, date, amount, and valuation when confirmable
+- Cumulative funding, within the confirmable range
+- Key investors, lead investor first
 
-Do not run new searches for these fields. Anything missing from the source is written "N/A". Never estimate or invent.
+These values already sit in the sourcing emails' stage, amount, HQ, and investor fields, so run no new web search at this step. Values absent from the source are marked N/A in later steps, never estimated or invented.
 
-## Step 2. Select the top ten
+If the mailbox is unavailable, select 10 candidates directly from current sector trends, with every grounding startup item marked N/A.
 
-Score each candidate on three criteria and keep the ten best:
+### Step 2: Top 10 topic selection
 
-1. **Cross-source repetition.** Appearing in several sources beats appearing in one.
-2. **Fit with your focus sectors.** Define a short list of sectors you cover (for example battery storage, industrial robotics, developer tools) and tag each topic with exactly one.
-3. **Timeliness.** A new inflection in the last two to four weeks: a rule change, a large financing, a technical release.
+Evaluate on three criteria and select the top 10:
+1. **Cross-source recurrence**: appearing in multiple sources at once ranks higher
+2. **Sector fit**: belongs to Agentic AI, Data Center, Energy, AI Infra, or Climate
+3. **Timeliness**: a new inflection in the past 2-4 weeks, such as a regulation announcement, large funding, or technology announcement
 
-Prepare four items for each topic:
+Prepare four items per topic:
+- **Topic name** (short) plus a sector tag from the five focus sectors
+- **Selection rationale and background** (3-4 sentences): why it matters now, which signal it came from, market or technology context
+- **Research direction and outline** (2-3 sentences): which questions to dig into, which data to secure
+- **Grounding startup facts**: for every startup cited as grounding, company name, HQ, recent round with date, amount, and valuation when possible, cumulative funding, and key investors with the lead marked. List all of them when a topic has several. **Use only values from the source emails scanned in Step 1; never supplement with new web search at this step. Mark absent values N/A, never estimate.**
 
-- **Topic name** (short, about 20 characters or fewer) and one sector tag.
-- **Why now** (3 to 4 sentences): the signals behind it and the market or technical context.
-- **Research direction** (2 to 3 sentences): the question to dig into and the data you would need.
-- **Supporting startups:** company, HQ, latest round, total funding, key investors, using source values only, else "N/A". List every supporting startup.
+### Step 3: Plan email (build, then delegate sending)
 
-## Step 3. Produce the shortlist
+Compose subject plus HTML body; never create a draft directly, because the scheduled-mail sender owns draft creation and sending.
 
-Format as a message or email with:
+- To: the principal's mailbox, the sender's default
+- Subject: `[Deep Research Plan] YYYY-MM-DD | 10 topic candidates`
+- HTML body only; never a plain-text body parameter
+- The whole body is written in the principal's report language, with no bilingual duplication
 
-- A header line: number of topics, number of sources scanned, generation time.
-- An index table: number, topic, sector tag, one-line background.
-- A detail block per topic with the four items above.
-- A footer: reply with the numbers to research; multiple picks are allowed; nothing is researched automatically without a pick.
+HTML body structure, inline styles only because mail clients strip style blocks:
+- A meta header bar: topic count, source count, planning mode, generation timestamp
+- Title and one instruction line: reply with topic numbers to start research immediately through the sector deep-dive skill; multiple selections allowed
+- A topic index table: number, topic name, sector badge with a per-sector colour, one-line core background; alternating row shading
+- Per-topic detail blocks, repeated for topics 1-10: topic header with sector badge; a selection-rationale block with a strong left border; a neutral grounding-startup table with company, HQ, recent round, cumulative funding, and key investors columns, one row per cited startup and N/A for absent values; a research-direction block with a lighter border
+- A footer: reply with topic numbers to begin, multiple selections allowed, no automatic research without a selection, plus source and generation lines
 
-Use inline styles only if you send it as HTML, because many mail clients strip style blocks. Send or save it with whatever delivery tool you use. If delivery fails, report the reason and do not retry silently.
+**Delegate sending to the scheduled-mail sender; never end in draft state.** Draft creation, sending, send verification, and retry belong entirely to the sender, which sends directly over the mail API with no browser. Hand over only the subject and HTML body built above.
 
-Then stop. Do not begin the research.
+The sender returns a status: `sent`, `skipped (already-sent)`, `failed`, or `unverified`, judged by its own rules. On failed or unverified, report the reason as returned. This skill never opens a browser.
 
-## Handoff after a pick
+**Planning mode ends here. No research proceeds.**
 
-When a topic is chosen, pass the topic name, sector tag, rationale, research direction, and supporting startup facts to the next workflow:
+## Handoff after topic selection
 
-- A whole sector or technology goes to a sector deep-dive report.
-- A single company or single bet goes to a company memo.
+When the user replies with a topic number from the plan email, or directly names a topic for deep research in conversation, this skill no longer researches or writes itself. Instead:
 
-The scanner does not write the report or send a second message.
+1. Hand over the selected topic name, sector tag, selection rationale and background when present, research direction and outline, and grounding startup facts, organized as they are.
+2. Call the **sector deep-dive skill** for actual research and DOCX plus PDF report writing. When the target narrows to one specific company or one technology bet, hand off to the **pitch-research skill** instead.
+3. Email sending follows each receiving skill's own deliverable rules. This scanner never sends a separate insight email of its own.
 
-## Checklist
+## Execution checklist
 
-- [ ] Checked for an existing shortlist this period
-- [ ] Collected all three input types
-- [ ] Extracted company facts from source text only
-- [ ] Selected ten topics with name, sector tag, why now, direction, and supporting startups
-- [ ] Every value not in a source is "N/A"
-- [ ] Delivered the shortlist and stopped
+Planning mode:
+- [ ] Duplicate-send check
+- [ ] Three sources collected, with grounding startups' HQ, funding, and investor facts extracted from source text at the same time
+- [ ] Top 10 topics selected: name, sector tag, rationale and background, grounding startup facts, research direction and outline
+- [ ] Every unconfirmed grounding value marked N/A, no estimates
+- [ ] Sender return status confirmed: sent, skipped, failed, or unverified
+- [ ] Stop; no research proceeds
+
+On topic selection:
+- [ ] Judge whether the target is a whole sector or technology, or a single company or bet
+- [ ] Hand off to the sector deep-dive or pitch-research skill
+- [ ] This skill writes no report itself
 
 ## Error handling
 
-- Source tool unavailable: scan recent local files or ask the user for topics directly.
-- Delivery fails: report the reason. Do not retry automatically.
-- Local save fails: save to a backup output folder and report the path.
+- Mailbox unavailable: search recent workspace files, or ask the user for topics directly
+- Sender returns failed or unverified: report the reason as returned; never open a browser or retry independently
+- Local save failure: back up to the outputs directory and report the path
