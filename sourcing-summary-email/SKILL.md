@@ -1,77 +1,165 @@
 ---
 name: sourcing-summary-email
-description: Compiles meeting notes on recently sourced startups into a five-bullet-per-company summary email draft for a team. Use it whenever a list of company names needs a short, analytical write-up for circulation.
+description: >
+  Generates a mailbox HTML draft summarizing recently sourced companies for internal circulation. Reads meeting notes from cloud storage, synthesizes 5-bullet sections per company in English plus a second language, and creates a draft to the principal's work address. No DOCX or PDF output. Every draft passes a mandatory fact-gate verification (warn-only tier) before the draft is created, and the report states the verification score and tier threshold.
+
+Trigger when the user lists one or more company names and asks to draft or summarize them for email, pastes company names in a sourcing context and asks for a summary or draft, adds companies to an existing draft, or asks for a single-company sourcing email.
+
+Do not trigger for deep investment research, meeting note creation, or market maps.
 ---
 
-# Sourcing Summary Email
+# sourcing-summary-email
 
-Produce an email draft that summarizes recently sourced companies in five analytical bullets each. Output is a draft only. Nothing is sent and no files are saved.
+Creates a mailbox draft to the principal's work address summarizing recently sourced companies.
+Output: draft only, no files saved.
+
+---
 
 ## Workflow
 
-### 1. Parse the company list
-Extract every company name. One company is fine. Tag each as `[New]` or `[Follow up]`, inferring from context and asking only if it is unclear.
+### Step 1 - Parse company list
 
-### 2. Find the notes
-For each company, search your notes store for a meeting note or meeting summary. Prefer these over one-pagers and raw transcripts. If notes exist in more than one language, use the one you are writing in. If no note exists, write the bullets from public research and add "(based on public information only)" in the footer.
+Extract all company names. Single company is valid.
+Tag each as `[New]` or `[Follow up]` - infer from context, ask only if ambiguous.
 
-### 3. Extract content
-Read the matched note. In long documents, focus on the overview, the technical differentiation, funding, competitive position, and open questions or risks.
+### Step 2 - Find meeting notes (cloud storage)
 
-### 4. Write five bullets per company
-Use this order. If a section has no material, substitute another.
+For each company, search the meeting-notes folder.
+Priority: files with "meeting note" or "meeting summary" in name. Deprioritize: "one pager", "transcript".
+Prefer English version over KR.
 
-1. Market context and problem: the specific gap the company addresses, and why existing alternatives fall short. Add your own analysis rather than repeating the company's pitch.
-2. Solution and differentiation: the core technology or operating model and the concrete differentiator. Mark unverified figures ("company figures, not independently verified"). Add one line on how credible the moat looks.
-3. Business traction: funding round, lead investor, total raised, pilots or paying customers. Note when figures come only from the company, and say what the traction signals about commercial validation.
-4. Competitive positioning: where the company sits relative to incumbents and other startups, and your preliminary view of whitespace or overlap.
-5. Key investment considerations: two or three specific assumptions behind the bull case and what would have to be true. Name the assumption, not a generic risk label. End with the next diligence step.
+If no file found: generate bullets from web research only - flag with "(based on public information only)" in footer.
 
-Style rules:
-- Two or three sentences per bullet, most important fact first.
-- Do not start with "The company".
-- Each bullet needs an observation and a "so what" inference.
-- Use numbers only if verified or clearly attributed.
-- Objective and analytical. No promotional adjectives. Present company claims as claims and add an independent read.
-- No em dashes.
+### Step 3 - Extract content
 
-### 5. Optional second-language section
-If the readers need one, add a short section in that language under each company. Rewrite from the meaning rather than translating sentence by sentence. Keep technical terms (Series B, capex) in English, keep caveats, and keep the length equal to the English section.
+Read the matched file.
+For long documents: focus on overview, tech differentiation, funding, competitive positioning, and open questions/risks sections.
 
-### 6. Subject line
-- One company: `[New] - Company Name` or `[Follow up] - Company Name`
-- Several: `[New] - Company A / [Follow up] - Company B`
+### Step 4 - Synthesize bullets
 
-### 7. Create the draft
-Use your email tool's draft function with an HTML body only. Leave the recipient for the user to fill unless they name one. Use this layout.
+**Count:** 5 bullets. Default order below; skip and substitute if a section is absent.
+
+#### Bullet structure
+
+**1. Market Context & Problem** - the specific inefficiency or gap this company addresses.
+Include an analytical note on why existing alternatives fall short - not just a restatement of the company's claim.
+
+**2. Solution & Differentiation** - core technology or operational model and the concrete differentiator.
+Flag unverified figures: "(company figures; not independently verified)".
+Add one-line analyst read on credibility or moat depth.
+
+**3. Business Traction** - funding round, lead investor, total raised, active pilots or paying customers.
+If figures are from the company only, note it. Assess what the traction level signals about commercial validation.
+
+**4. Competitive Positioning** - where this company sits relative to known alternatives (incumbents, other startups).
+Include our preliminary view on whitespace or overlap.
+
+**5. Key Investment Considerations** - 2-3 specific assumptions that drive the bull case, and what would need to be true.
+Name the assumption, not generic risk labels. Note the recommended next diligence step.
+
+#### Style rules (applies to both EN and KR)
+
+- 2-3 sentences per bullet. Lead with the most important fact.
+- Do NOT start with "The company-"
+- Every bullet must pass the "so what" test - observation + so-what inference required.
+- Numbers only if verified or clearly attributed.
+- Tone: objective and analytical. Avoid promotional adjectives. Present company claims as claims; add independent read.
+- **Voice check**: bullets read as the principal's own read on the company, first person implied ("Team,"
+  header, no "as your AI assistant" framing), with zero drafting-process narration (how the meeting note
+  was found, which file was matched, step numbers) anywhere in the HTML body. That process context stays
+  in the Step 7 chat report only.
+
+#### Second-language section rules
+
+- Do NOT translate sentence by sentence. Re-write from the meaning.
+- Analytical, concise internal-report register in the second language, with its settled sentence endings; no stiff officialese, no colloquial tone, no conjunction overuse.
+- Keep technical terms in English (Series B, capex, PPA).
+- Convert currency figures into the second language's natural units. Preserve caveats such as "(CEO statement, unverified)".
+- Length equivalent to the English section. Do not expand.
+- AI-detection target: about 20%.
+
+### Step 5 - Build subject line
+
+- Single company: `[New] - Company Name` or `[Follow up] - Company Name`
+- Multiple companies: `[New] - Company A / [Follow up] - Company B`
+
+### Step 6 - Create the mailbox draft
+
+**To:** the principal's work address
+**Subject:** per Step 5
+**HTML body only** - do NOT pass plain `body`.
 
 ```html
 <div style="font-family:Arial,Helvetica,sans-serif;font-size:13px;color:#222;line-height:1.65;">
-<p>Team,</p>
-<p>Brief on [Company Name(s)] from a recent intro call.</p>
+
+<p style="margin-bottom:16px;">Team,</p>
+
+<p style="margin-bottom:20px;">
+  Brief on [Company Name(s)] from a recent intro call. Second-language key lines are included under each section for quick reference.
+</p>
+
 <hr style="border:none;border-top:1px solid #ddd;margin:16px 0;"/>
 
 <!-- Repeat per company -->
-<h3 style="color:#1F4E79;font-size:14px;margin-bottom:2px;">[COMPANY NAME]
-  <span style="font-size:11px;color:#888;font-weight:normal;">&nbsp;|&nbsp;[Sector]</span></h3>
-<p style="font-size:11px;color:#555;font-style:italic;">Summary</p>
-<ul style="margin:4px 0 12px 20px;padding:0;">
-  <li style="margin-bottom:6px;">[Bullet 1]</li>
-  <li style="margin-bottom:6px;">[Bullet 2]</li>
-  <li style="margin-bottom:6px;">[Bullet 3]</li>
-  <li style="margin-bottom:6px;">[Bullet 4]</li>
-  <li style="margin-bottom:6px;">[Bullet 5]</li>
-</ul>
-<!-- optional second-language block here, same structure -->
-<hr style="border:none;border-top:1px solid #eee;margin:16px 0;"/>
+<h3 style="color:#1F4E79;font-size:14px;font-weight:bold;margin-bottom:2px;">
+  [COMPANY NAME]
+  <span style="font-size:11px;color:#888;font-weight:normal;">&nbsp;|&nbsp;[Sector]</span>
+</h3>
 
-<!-- Only if a note was missing: -->
-<!-- <p style="font-size:11px;color:#aaa;">* [Company]: based on public information only.</p> -->
-<p>Happy to discuss further. Notes are available on request.</p>
+<p style="font-size:11px;color:#555;margin:4px 0 8px 0;font-style:italic;">English Summary</p>
+<ul style="margin:4px 0 12px 20px;padding:0;color:#333;">
+  <li style="margin-bottom:6px;">[English bullet 1]</li>
+  <li style="margin-bottom:6px;">[English bullet 2]</li>
+  <li style="margin-bottom:6px;">[English bullet 3]</li>
+  <li style="margin-bottom:6px;">[English bullet 4]</li>
+  <li style="margin-bottom:6px;">[English bullet 5]</li>
+</ul>
+
+<p style="font-size:11px;color:#999;margin:12px 0 4px 0;font-style:italic;">Second-language summary</p>
+<ul style="margin:4px 0 16px 20px;padding:0;color:#555;font-size:12px;">
+  <li style="margin-bottom:6px;">[Second-language bullet 1]</li>
+  <li style="margin-bottom:6px;">[Second-language bullet 2]</li>
+  <li style="margin-bottom:6px;">[Second-language bullet 3]</li>
+  <li style="margin-bottom:6px;">[Second-language bullet 4]</li>
+  <li style="margin-bottom:6px;">[Second-language bullet 5]</li>
+</ul>
+
+<hr style="border:none;border-top:1px solid #eee;margin:16px 0;"/>
+<!-- end company block -->
+
+<!-- Only if meeting note was missing for a company: -->
+<!-- <p style="font-size:11px;color:#aaa;">* [Company Name]: based on public information only.</p> -->
+
+<p style="margin-top:20px;color:#444;">
+  Happy to discuss further. Notes and one-pagers available upon request.
+</p>
+
 </div>
 ```
 
-Replace every placeholder with real names. No dates in the body and no signature.
+**Rules:**
+- Replace `[Company Name(s)]` in the intro with actual company name(s) - never use placeholder text.
+- No dates in the body. No signature.
 
-### 8. Report
-Tell the user the draft was created, with its subject, list the note files used, and remind them that attachments must be added by hand if they want any.
+### Step 6.5 - Fact-gate verification (mandatory, cannot be skipped)
+
+Immediately after the draft body is finalized, and before creating the draft, run the document-fact-gate skill, including its mechanical lint and global writing-standard gate with first-person voice. This runs for every draft, single-company or multi-company, even without a user request; a draft created without this step is an incomplete run of this skill.
+
+- Pass: the full draft text (subject, intro, all bullet sections in both languages) and the original sources (the meeting note files read for this draft and any URLs cited).
+- This skill's verification tier is warn-only (pass 0.90). It does not block on a low score, but the call itself is mandatory; if it returns a warning, surface it alongside the output rather than silently dropping it.
+- The Step 7 report must state the verification score and tier threshold in one line, for example `Fact gate 93.1% PASS (warn-only tier, pass 0.90)`.
+
+### Step 7 - Report to user
+
+After draft creation succeeds:
+
+> "Draft saved: '[Subject]'. Open mailbox Drafts to review, attach meeting note file(s) if needed, and send manually."
+
+List matched meeting note filenames. Note: cloud files cannot be attached programmatically; attachments must be added manually.
+
+
+## Outreach safety addendum
+Applies only when a draft or its source material lists founder/contact email addresses or proposed outreach recipients; otherwise mark N/A and change nothing. This skill still creates an internal draft only and never sends.
+- Grade every contact address before it is shown as outreach-ready: verified (confirmed from a primary source), risky (pattern-matched or stale), guess (inferred, unconfirmed), invalid (bounced or malformed). Only verified addresses may be presented as ready to contact; risky/guess must be flagged, invalid removed.
+- Approval gate: no outreach message is sent without the principal's explicit approval of recipient and final text. A prepared draft is not approval.
+- Pre-send mechanical check (before any approved send, by the sending skill): no empty merge tags or placeholders, no banned/placeholder phrases, length within limit, all links resolve, recipient not on a do-not-contact/suppression list, address grade not invalid.
