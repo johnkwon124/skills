@@ -30,6 +30,7 @@ All examples use fictional companies. Figures in the templates are placeholders,
 - [`premeeting-notes`](./premeeting-notes): Prepares an investor-grade company brief before a meeting, with no meeting record required: verifies public primary sources, picks one canonical value per metric, and delivers English and Korean DOCX notes with matching PDFs plus inline Key Questions.
 - [`meeting-prep-brief`](./meeting-prep-brief): Prepares a pre-meeting note that leads with a plain 30-second explanation of what the other side does, then the decision at stake and ready-to-ask questions.
 - [`spoken-panel-prep`](./spoken-panel-prep): Prepares panel, interview, or recruiter-screen answers that answer directly with one deep example, plus matching keywords and a cheat sheet.
+- [`conference-recap`](./conference-recap): Writes a first-person conference recap note with sector themes, session analysis, and investment implications.
 - [`conference-report`](./conference-report): For a conference you just attended, assembles a DOCX report covering sector theme diagnosis, session deep dives with analysis, briefs for sessions missed, meeting cards for startups and investors met, and a conclusion with investment implications.
 - [`web-transcript-extractor-otter`](./web-transcript-extractor-otter): Pulls the full raw transcript of an otter.ai recording using browser automation and saves it as a .txt file in a local scratch folder.
 - [`web-transcript-extractor-soniox`](./web-transcript-extractor-soniox): Pulls the full raw transcript of a Soniox recording, from either the Smart Scribe (standard) or Translator (bilingual, live-translated) list, via the Soniox web or desktop app, and saves it as a .txt file in the local Downloads folder.
@@ -59,6 +60,9 @@ All examples use fictional companies. Figures in the templates are placeholders,
 - [`product-composition-risk-check`](./product-composition-risk-check): Flags hidden risks in what a product or price actually includes before a purchase decision is made.
 - [`skill-handyman`](./skill-handyman): Diagnoses, batch-fixes, repackages, and redeploys skills across a skill ecosystem end-to-end whenever a bug, cross-skill conflict, duplication, or global-policy violation is found.
 - [`inbox-triage`](./inbox-triage): Scans a professional-network inbox, classifies new inbound by type, and proposes replies with approval-gated sending.
+- [`browser-task-handoff`](./browser-task-handoff): Hands online form work to the principal's own browser, filling every field and stopping before consent, signature, and submit.
+- [`cross-model-review-packet`](./cross-model-review-packet): Packages a document and its sources for independent cross-model review with a fixed prompt and merge rules.
+- [`pipeline-doctor`](./pipeline-doctor): Audits scheduled automation pipelines for silent failures, stale outputs, and broken handoffs.
 - [`skill-packager`](./skill-packager): Checks a skill folder and packages it as a versioned zip, with a single top-level folder, an updated changelog, and its references.
 
 ## Agent operations
